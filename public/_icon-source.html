@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #161312;
+        --accent: #e8a05c;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1024px;
+        height: 1024px;
+        background: transparent;
+        font-family: "Bowlby One", system-ui, sans-serif;
+      }
+      .icon {
+        width: 1024px;
+        height: 1024px;
+        /* macOS-style rounded squircle. ~22.5% radius matches Big Sur shape. */
+        border-radius: 230px;
+        background:
+          radial-gradient(circle at 28% 22%, #2a2117 0%, #1a1411 40%, #100c0a 100%);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Subtle highlight on the top edge to give the icon dimension. */
+      .icon::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.04) 0%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        pointer-events: none;
+      }
+      /* Soft glow behind the wordmark */
+      .glow {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(232, 160, 92, 0.22) 0%,
+          rgba(232, 160, 92, 0) 70%
+        );
+        filter: blur(40px);
+      }
+      .wordmark {
+        position: relative;
+        color: var(--accent);
+        text-align: center;
+        line-height: 0.85;
+        letter-spacing: -0.02em;
+        text-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(232, 160, 92, 0.15);
+      }
+      .tag {
+        display: block;
+        font-size: 320px;
+      }
+      .deck {
+        display: block;
+        font-size: 320px;
+        margin-top: -28px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="icon">
+      <div class="glow"></div>
+      <div class="wordmark">
+        <span class="tag">TAG</span>
+        <span class="deck">DECK</span>
+      </div>
+    </div>
+  </body>
+</html>

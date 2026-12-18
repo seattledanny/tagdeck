@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Groovix design tokens — Tailwind 4 @theme block
+ * ─────────────────────────────────────────────────────────────────────
+ * Per-product brand accent for TagDeck is amber #e8a05c (locked across
+ * themes; only neutral palette swaps with theme). See vault
+ * MASTER-SPEC §3 for the per-product accent table.
+ */
+@theme {
+  /* TagDeck brand accent */
+  --color-accent: #e8a05c;
+  --color-accent-hover: #f0b478;
+  --color-accent-quiet: #c47b3a;
+  /* RGB triplet so accent washes can use rgba(var(--color-accent-rgb), X)
+     instead of hardcoded hex. Every theme in themes.ts overrides this
+     alongside --color-accent. */
+  --color-accent-rgb: 232, 160, 92;
+
+  /* Studio at 2am neutral palette */
+  --color-bg: #14110d;
+  --color-surface: #1f1812;
+  --color-surface-hi: #2a2218;
+  --color-surface-low: #0e0b08;
+  --color-border: #2e261d;
+  --color-border-quiet: #221c14;
+
+  --color-text: #f4eed8;
+  --color-text-quiet: #a89e84;
+  --color-text-dim: #6e6757;
+
+  /* Semantic status colors (theme-independent — red/amber/green read on
+     every theme). -rgb variants exist so washes can use
+     rgba(var(--color-error-rgb), X) instead of hardcoded hex. */
+  --color-error: #d96868;
+  --color-error-rgb: 217, 104, 104;
+  --color-warning: #d9a868;
+  --color-warning-rgb: 217, 168, 104;
+  --color-success: #5fd190;
+  --color-success-rgb: 95, 209, 144;
+  /* "Smart / AI" sub-accent (smart crates). A fixed brand hue, centralized
+     so it's not copy-pasted as a literal across the Crates view. */
+  --color-smart: #b48fff;
+  --color-smart-rgb: 180, 143, 255;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Bowlby One", "Inter", system-ui, sans-serif;
+
+  /* Motion — see MASTER-SPEC §6. JS equivalents (seconds) + spring presets
+     live in src/lib/motion.ts; read them in components via useMotion(). */
+  --motion-instant: 80ms; /* button press acknowledgement        */
+  --motion-quick: 160ms; /*  hover, focus, toggle state changes  */
+  --motion-base: 240ms; /*   default color / opacity transitions */
+  --motion-deliberate: 400ms; /* view transitions, modal pop     */
+  --motion-cinematic: 700ms; /*  wordmark rise, showcase         */
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /*   default arrival   */
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1); /* two-way         */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /*  overshoot         */
+  /* Kept for existing callers (== --ease-bounce / a snappier out-curve). */
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Reserve room for the macOS traffic-light cluster — the window has
+     titleBarStyle=Overlay so the three buttons float on top of our
+     chrome. 78px clears them comfortably (3 × 14px buttons + spacing). */
+  --titlebar-left-inset: 78px;
+}
+
+/* Base reset + chrome */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  /* App-wide: text never highlights on click/drag — TagDeck is a tool,
+     not a document. Editable inputs opt back in just below. Per-cell
+     copy actions (Title — Artist, file path, etc.) live on real buttons. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Editable fields keep native text selection so typing/copying inside
+   them feels normal. */
+input, textarea, [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Number columns get tabular figures for perfect column alignment */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar — subtle, on-brand */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-quiet);
+}
+/* The corner where horizontal + vertical scrollbars meet — WebKit paints
+   it white by default. Theme it to the bg so it disappears. */
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* macOS title bar is hidden via tauri.conf.json titleBarStyle=Overlay.
+   Pad the top of the root content so the traffic-light buttons don't
+   collide with anything. */
+.titlebar-pad {
+  padding-top: env(safe-area-inset-top, 28px);
+}
+
+/* Respect the OS "reduce motion" setting — collapse CSS transitions and
+   animations to near-zero. motion/React components additionally honor this
+   through the useMotion() hook (src/hooks/useMotion.ts). MASTER-SPEC §6. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

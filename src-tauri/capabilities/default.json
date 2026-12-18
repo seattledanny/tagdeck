@@ -1,0 +1,63 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "TagDeck baseline permissions — UI chrome + SQL access to library.db + custom-matches JSON in AppData",
+  "windows": ["main", "tagdeck-inspector-popout"],
+  "permissions": [
+    "core:default",
+    "core:webview:allow-create-webview-window",
+    "core:window:allow-set-focus",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "sql:default",
+    "sql:allow-load",
+    "sql:allow-select",
+    "sql:allow-execute",
+    "sql:allow-close",
+    "fs:default",
+    "fs:allow-app-meta",
+    "fs:allow-app-meta-recursive",
+    "fs:allow-app-read",
+    "fs:allow-app-read-recursive",
+    "fs:allow-app-write",
+    "fs:allow-app-write-recursive",
+    "fs:allow-mkdir",
+    "fs:allow-write-file",
+    "fs:allow-write-text-file",
+    "fs:allow-read-file",
+    "fs:allow-read-text-file",
+    "fs:allow-exists",
+    "fs:allow-remove",
+    "fs:allow-read-dir",
+    "dialog:default",
+    "dialog:allow-open",
+    "dialog:allow-ask",
+    {
+      "identifier": "http:default",
+      "allow": [
+        { "url": "https://musicbrainz.org/*" },
+        { "url": "https://*.musicbrainz.org/*" },
+        { "url": "https://api.discogs.com/*" },
+        { "url": "https://ws.audioscrobbler.com/*" },
+        { "url": "https://api.setlist.fm/*" },
+        { "url": "https://api.mixcloud.com/*" },
+        { "url": "https://app.mixcloud.com/*" },
+        { "url": "https://www.billboard.com/*" },
+        { "url": "https://rss.applemarketingtools.com/*" },
+        { "url": "https://rss.marketingtools.apple.com/*" }
+      ]
+    },
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        { "path": "$APPDATA/Groovix" },
+        { "path": "$APPDATA/Groovix/**" },
+        { "path": "$HOME/Library/Application Support/Groovix" },
+        { "path": "$HOME/Library/Application Support/Groovix/**" },
+        { "path": "$HOME/Downloads" },
+        { "path": "$HOME/Downloads/**" },
+        { "path": "/Volumes/**" }
+      ]
+    }
+  ]
+}

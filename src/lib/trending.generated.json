@@ -1,0 +1,86 @@
+[
+  {
+    "id": "trending:billboard-hot-100",
+    "name": "Billboard Hot 100",
+    "description": "Mirror of this week's Billboard Hot 100 — the radio mainstream.",
+    "spotify_url": "https://open.spotify.com/playlist/6UeSakyzhiEt4NB3UAd6NQ",
+    "curator": "Billboard",
+    "tags": [
+      "trending",
+      "pop"
+    ],
+    "estimated_tracks": 100,
+    "cover_image_url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c3bd5501a335b265807df34db",
+    "tracks": []
+  },
+  {
+    "id": "trending:spotify-top-50-usa",
+    "name": "HITS 2026 - Today's Top Songs",
+    "description": "Mirror of Spotify's Top 50 USA — what's actually being streamed.",
+    "spotify_url": "https://open.spotify.com/playlist/5iwkYfnHAGMEFLiHFFGnP4",
+    "curator": "Topsify",
+    "tags": [
+      "trending",
+      "pop"
+    ],
+    "estimated_tracks": 60,
+    "cover_image_url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c80ff79d686b0f1f5a45b7d7b",
+    "tracks": []
+  },
+  {
+    "id": "trending:tiktok-viral",
+    "name": "TikTok Music 2026 💯 Viral Trending TikTok Songs",
+    "description": "Songs going viral on TikTok — non-negotiable for school + mitzvah work.",
+    "spotify_url": "https://open.spotify.com/playlist/57EG9lWmdn7HHofXuQVsow",
+    "curator": "Soave",
+    "tags": [
+      "trending",
+      "modern"
+    ],
+    "estimated_tracks": 200,
+    "cover_image_url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72cbbc47506465f6295da49c812",
+    "tracks": []
+  },
+  {
+    "id": "trending:spotify-viral-50",
+    "name": "TIK TOK 2026 ⚡⚡ JUNE 2026",
+    "description": "Songs surging in streams — the breakout candidates before they hit the chart.",
+    "spotify_url": "https://open.spotify.com/playlist/4SWt6k4KUSNzmgRtCTzOKM",
+    "curator": "partyfiesta!",
+    "tags": [
+      "trending",
+      "modern"
+    ],
+    "estimated_tracks": 302,
+    "cover_image_url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84c1015ce4837fa99b84a01de5",
+    "tracks": []
+  },
+  {
+    "id": "trending:pop-this-week",
+    "name": "Billboard Top 40 (June 2026)",
+    "description": "Current pop rotation — wedding-safe, corporate-safe, sing-along-safe.",
+    "spotify_url": "https://open.spotify.com/playlist/6qd48xm5P7JXCxSdIQe4Ur",
+    "curator": "bethanycordas227",
+    "tags": [
+      "trending",
+      "pop"
+    ],
+    "estimated_tracks": 107,
+    "cover_image_url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84fc88ffc9eb244256e7d5851b",
+    "tracks": []
+  },
+  {
+    "id": "trending:hot-rap",
+    "name": "RAP MUSIC 2026 🐐 Best Rap Songs / New Hip Hop & Trap / Top Hits",
+    "description": "What's hot in hip-hop right now — for the late-floor energy lift.",
+    "spotify_url": "https://open.spotify.com/playlist/7EnIitpBIDp8hbqoaOWfQO",
+    "curator": "ARIAN (not on IG!)",
+    "tags": [
+      "trending",
+      "hip-hop"
+    ],
+    "estimated_tracks": 107,
+    "cover_image_url": "https://mosaic.scdn.co/300/ab67616d00001e0203a253cffd6d9e556ef4eec5ab67616d00001e027cbe48ffc093bb6350e8064cab67616d00001e02a48007fbc868feaa0ce50011ab67616d00001e02de79f330bc297af3fae736da",
+    "tracks": []
+  }
+]
